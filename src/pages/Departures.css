@@ -210,3 +210,52 @@
     padding: 16px;
   }
 }
+
+.dep__back-btn {
+  background: transparent;
+  border: 1px solid rgba(245, 196, 0, 0.3);
+  color: rgba(245, 196, 0, 0.6);
+  padding: 8px 20px;
+  font-family: 'Courier New', monospace;
+  font-size: 0.75rem;
+  letter-spacing: 2px;
+  cursor: pointer;
+  border-radius: 4px;
+  transition: all 0.2s;
+  margin-top: 8px;
+}
+
+.dep__back-btn:hover {
+  border-color: #f5c400;
+  color: #f5c400;
+}
+
+.dep__remove-btn {
+  background: transparent;
+  border: none;
+  color: rgba(255, 100, 100, 0.5);
+  cursor: pointer;
+  font-size: 0.8rem;
+  padding: 4px 8px;
+  transition: color 0.2s;
+}
+
+.dep__remove-btn:hover {
+  color: #ff6b6b;
+}
+
+.dep__row {
+  grid-template-columns: 80px 1fr 110px 80px 120px 40px;
+}
+
+.dep__empty-full {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 24px;
+  padding: 100px 32px;
+  color: rgba(245, 196, 0, 0.4);
+  font-size: 0.95rem;
+  letter-spacing: 2px;
+}

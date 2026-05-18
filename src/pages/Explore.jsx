@@ -1,15 +1,19 @@
 import { useState, useMemo } from "react";
-import { motion } from "framer-motion";
+import { useNavigate } from "react-router-dom";
+import { motion, AnimatePresence } from "framer-motion";
 import useCountries from "../hooks/useCountries";
 import CountryCard from "../components/CountryCard";
+import { useFlights } from "../context/FlightsContext";
 import "./Explore.css";
 
 const regions = ["All", "Africa", "Americas", "Asia", "Europe", "Oceania"];
 
 function Explore() {
   const { countries, loading, error } = useCountries();
+  const { flights } = useFlights();
   const [search, setSearch] = useState("");
   const [region, setRegion] = useState("All");
+  const navigate = useNavigate();
 
   const filtered = useMemo(() => {
     return countries.filter((c) => {
@@ -31,10 +35,11 @@ function Explore() {
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6 }}
         >
-          Which Country do you dream of visiting?
+          🌍 Where To?
         </motion.h1>
         <p className="explore__sub">
-          {filtered.length} destinations waiting for you
+          Pick the countries you dream of visiting — build your personal
+          departures board
         </p>
       </div>
 
@@ -93,6 +98,30 @@ function Explore() {
           )}
         </motion.div>
       )}
+
+      {/* Floating Go to Departures button — appears once at least 1 flight is added */}
+      <AnimatePresence>
+        {flights.length > 0 && (
+          <motion.div
+            className="explore__fab"
+            initial={{ opacity: 0, y: 60 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: 60 }}
+            transition={{ duration: 0.4 }}
+          >
+            <span className="explore__fab-count">{flights.length}</span>
+            <span>flight{flights.length > 1 ? "s" : ""} added</span>
+            <motion.button
+              className="explore__fab-btn"
+              onClick={() => navigate("/departures")}
+              whileHover={{ scale: 1.04 }}
+              whileTap={{ scale: 0.97 }}
+            >
+              Go to Departures ✈
+            </motion.button>
+          </motion.div>
+        )}
+      </AnimatePresence>
     </div>
   );
 }

@@ -115,3 +115,45 @@
     gap: 16px;
   }
 }
+
+/* Floating departures bar */
+.explore__fab {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: #111;
+  border-top: 1px solid #ffd700;
+  padding: 16px 32px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  z-index: 100;
+  font-family: 'Courier New', monospace;
+  color: rgba(255, 215, 0, 0.6);
+  font-size: 0.85rem;
+  letter-spacing: 1px;
+}
+
+.explore__fab-count {
+  background: #ffd700;
+  color: #000;
+  font-weight: bold;
+  padding: 4px 10px;
+  border-radius: 20px;
+  font-size: 0.85rem;
+}
+
+.explore__fab-btn {
+  margin-left: auto;
+  background: #ffd700;
+  color: #000;
+  border: none;
+  padding: 12px 28px;
+  font-family: 'Courier New', monospace;
+  font-size: 0.85rem;
+  font-weight: bold;
+  letter-spacing: 2px;
+  cursor: pointer;
+  border-radius: 4px;
+}
