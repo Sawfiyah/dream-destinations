@@ -1,0 +1,118 @@
+body {
+  margin: 0;
+  padding: 0;
+}
+
+.terminal {
+  position: relative;
+  width: 100vw;
+  height: 100vh;
+  background: url('../assets/terminal-bg.jpg') center/cover no-repeat;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  font-family: 'Courier New', monospace;
+}
+
+/* Dark overlay on top of the background photo */
+.terminal__overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 10, 30, 0.75);
+  z-index: 0;
+}
+
+/* Departure board strip at the top */
+.terminal__board {
+  position: absolute;
+  top: 0;
+  width: 100%;
+  background: rgba(255, 200, 0, 0.1);
+  border-bottom: 1px solid rgba(255, 200, 0, 0.3);
+  padding: 12px 40px;
+  display: flex;
+  justify-content: space-between;
+  color: #ffd700;
+  font-size: 0.85rem;
+  letter-spacing: 3px;
+  z-index: 1;
+}
+
+/* Main centered content */
+.terminal__content {
+  position: relative;
+  z-index: 1;
+  text-align: center;
+  padding: 0 20px;
+}
+
+.terminal__tagline {
+  color: #ffd700;
+  font-size: 0.8rem;
+  letter-spacing: 5px;
+  margin-bottom: 16px;
+}
+
+.terminal__title {
+  font-size: clamp(2.5rem, 8vw, 6rem);
+  color: #ffffff;
+  font-family: 'Georgia', serif;
+  font-weight: bold;
+  margin: 0 0 16px;
+  text-shadow: 0 0 40px rgba(255, 215, 0, 0.3);
+}
+
+.terminal__sub {
+  color: rgba(255, 255, 255, 0.7);
+  font-size: 1rem;
+  margin-bottom: 48px;
+  letter-spacing: 1px;
+}
+
+/* Check In button */
+.terminal__btn {
+  background: #ffd700;
+  color: #000;
+  border: none;
+  padding: 16px 48px;
+  font-size: 1rem;
+  font-family: 'Courier New', monospace;
+  font-weight: bold;
+  letter-spacing: 3px;
+  cursor: pointer;
+  border-radius: 2px;
+  transition: background 0.2s;
+}
+
+.terminal__btn:hover {
+  background: #ffe94d;
+}
+
+/* Bottom info strip */
+.terminal__footer {
+  position: absolute;
+  bottom: 0;
+  width: 100%;
+  background: rgba(255, 200, 0, 0.07);
+  border-top: 1px solid rgba(255, 200, 0, 0.2);
+  padding: 12px 40px;
+  display: flex;
+  justify-content: space-between;
+  color: rgba(255, 255, 255, 0.5);
+  font-size: 0.8rem;
+  letter-spacing: 2px;
+  z-index: 1;
+}
+
+/* Responsive */
+@media (max-width: 600px) {
+
+  .terminal__board,
+  .terminal__footer {
+    padding: 10px 16px;
+    font-size: 0.65rem;
+    letter-spacing: 1px;
+  }
+}

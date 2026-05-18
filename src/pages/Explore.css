@@ -1,0 +1,117 @@
+.explore {
+  min-height: 100vh;
+  background: #000a1e;
+  padding: 60px 40px;
+  font-family: 'Courier New', monospace;
+}
+
+.explore__header {
+  text-align: center;
+  margin-bottom: 48px;
+}
+
+.explore__title {
+  font-family: 'Georgia', serif;
+  font-size: clamp(2rem, 5vw, 3.5rem);
+  color: #fff;
+  margin: 0 0 8px;
+}
+
+.explore__sub {
+  color: rgba(255, 255, 255, 0.4);
+  font-size: 0.85rem;
+  letter-spacing: 2px;
+}
+
+/* Search & filters */
+.explore__controls {
+  max-width: 900px;
+  margin: 0 auto 48px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.explore__search {
+  width: 100%;
+  padding: 16px 20px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 6px;
+  color: #fff;
+  font-family: 'Courier New', monospace;
+  font-size: 0.95rem;
+  outline: none;
+  transition: border 0.2s;
+  box-sizing: border-box;
+}
+
+.explore__search:focus {
+  border-color: #ffd700;
+}
+
+.explore__search::placeholder {
+  color: rgba(255, 255, 255, 0.3);
+}
+
+.explore__filters {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.explore__filter-btn {
+  background: transparent;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  color: rgba(255, 255, 255, 0.5);
+  padding: 8px 20px;
+  border-radius: 20px;
+  font-family: 'Courier New', monospace;
+  font-size: 0.8rem;
+  cursor: pointer;
+  letter-spacing: 1px;
+  transition: all 0.2s;
+}
+
+.explore__filter-btn:hover {
+  border-color: #ffd700;
+  color: #ffd700;
+}
+
+.explore__filter-btn.active {
+  background: #ffd700;
+  border-color: #ffd700;
+  color: #000;
+}
+
+/* Grid */
+.explore__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 24px;
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+/* Loading / empty states */
+.explore__state {
+  text-align: center;
+  color: rgba(255, 255, 255, 0.4);
+  font-size: 1rem;
+  padding: 80px 0;
+  width: 100%;
+  grid-column: 1 / -1;
+  letter-spacing: 2px;
+}
+
+/* Responsive */
+@media (max-width: 600px) {
+  .explore {
+    padding: 40px 16px;
+  }
+
+  .explore__grid {
+    grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+    gap: 16px;
+  }
+}
