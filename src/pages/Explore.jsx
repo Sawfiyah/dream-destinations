@@ -3,7 +3,7 @@ import { useNavigate } from "react-router-dom";
 import { motion, AnimatePresence } from "framer-motion";
 import useCountries from "../hooks/useCountries";
 import CountryCard from "../components/CountryCard";
-import { useFlights } from "../context/FlightsContext";
+import { useFlights } from "../context/useFlights";
 import "./Explore.css";
 
 const regions = ["All", "Africa", "Americas", "Asia", "Europe", "Oceania"];
