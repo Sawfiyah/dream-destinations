@@ -43,7 +43,7 @@ function Onboarding() {
   }
 
   function handleBoard() {
-    navigate("/explore");
+    navigate("/departures");
   }
 
   const dateOfIssue = dayjs().format("YYYY-MM-DD");
